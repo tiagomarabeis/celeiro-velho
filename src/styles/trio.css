@@ -1,0 +1,514 @@
+.trio-section {
+  position: relative;
+  background:
+    radial-gradient(ellipse 65% 50% at 88% 20%, rgba(156, 63, 36, 0.24), transparent 65%),
+    radial-gradient(ellipse 50% 45% at 8% 85%, rgba(212, 138, 44, 0.13), transparent 65%),
+    #1a110b;
+  color: var(--cream);
+  overflow: hidden;
+}
+
+.trio-bg-decor {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(243, 233, 210, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+  pointer-events: none;
+}
+
+.trio-builder-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.trio-picker-panel {
+  background: #261911;
+  border: 1px solid rgba(243, 233, 210, 0.13);
+  border-radius: 28px;
+  padding: 30px;
+}
+
+.picker-head,
+.crate-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.picker-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--amber-light);
+  margin-bottom: 6px;
+}
+
+.picker-head h3,
+.crate-panel-head h3 {
+  font-family: var(--font-display);
+  font-weight: 550;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  color: var(--cream);
+  margin: 0;
+}
+
+.trio-counter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 233, 210, 0.22);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cream);
+  flex-shrink: 0;
+}
+
+.trio-counter-pill.complete {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+
+.trio-progress-segments {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.trio-progress-segments span {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(243, 233, 210, 0.12);
+  transition: background-color 0.3s ease;
+}
+
+.trio-progress-segments span.filled {
+  background: var(--amber);
+}
+
+.trio-flavor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trio-pick-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(243, 233, 210, 0.04);
+  border: 1px solid rgba(243, 233, 210, 0.09);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.trio-pick-row.selected {
+  background: rgba(212, 138, 44, 0.1);
+  border-color: rgba(212, 138, 44, 0.45);
+}
+
+.pick-bottle-mini {
+  width: 28px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mini-bottle-body {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 46px;
+  clip-path: polygon(34% 0, 66% 0, 66% 26%, 88% 40%, 88% 100%, 12% 100%, 12% 40%, 34% 26%);
+  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.25);
+}
+
+.mini-bottle-body i {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 22px;
+  height: 13px;
+  background: #f6eedb;
+  border-radius: 1px;
+}
+
+.pick-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pick-info strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.pick-info span {
+  display: block;
+  font-size: 0.76rem;
+  color: rgba(243, 233, 210, 0.58);
+  margin-top: 2px;
+}
+
+.add-flavor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(243, 233, 210, 0.08);
+  border: 1px solid rgba(243, 233, 210, 0.2);
+  color: var(--cream);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.add-flavor-btn:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(20, 12, 7, 0.55);
+  border: 1px solid rgba(243, 233, 210, 0.18);
+}
+
+.qty-stepper button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(243, 233, 210, 0.12);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.qty-stepper button:hover {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.qty-stepper span {
+  min-width: 16px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.preset-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 14px;
+  font-size: 0.75rem;
+  color: rgba(243, 233, 210, 0.52);
+}
+
+.preset-divider::before,
+.preset-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(243, 233, 210, 0.1);
+}
+
+.preset-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(243, 233, 210, 0.18);
+  color: rgba(243, 233, 210, 0.85);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.preset-btn svg {
+  color: var(--amber-light);
+}
+
+.preset-btn:hover {
+  border-color: rgba(212, 138, 44, 0.65);
+}
+
+.preset-btn.active {
+  background: rgba(212, 138, 44, 0.18);
+  border-color: var(--amber);
+  color: var(--amber-light);
+}
+
+/* Crate */
+.trio-crate-panel {
+  background: linear-gradient(160deg, #2e1d12 0%, #20140c 100%);
+  border: 1px solid rgba(243, 233, 210, 0.15);
+  border-radius: 28px;
+  padding: 30px;
+}
+
+.clear-trio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(243, 233, 210, 0.2);
+  color: rgba(243, 233, 210, 0.78);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.clear-trio-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber-light);
+}
+
+.wooden-crate {
+  position: relative;
+  border-radius: 18px;
+  border: 2px solid #5b3a21;
+  background-color: #3b2516;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 2px,
+      transparent 2px,
+      transparent 46px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 220, 170, 0.025) 0px,
+      rgba(255, 220, 170, 0.025) 3px,
+      transparent 3px,
+      transparent 24px
+    );
+  padding: 24px 20px 0;
+  box-shadow: inset 0 14px 32px rgba(0, 0, 0, 0.45), 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.crate-back-plank {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.crate-back-plank span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.3em;
+  color: rgba(212, 138, 44, 0.3);
+}
+
+.crate-slots {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  min-height: 292px;
+  align-items: end;
+}
+
+.crate-slot {
+  min-height: 282px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.crate-bottle-item {
+  position: relative;
+  width: 100%;
+  max-width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: bottom center;
+}
+
+.crate-bottle-svg {
+  width: 100%;
+  height: auto;
+  max-height: 252px;
+  filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.55));
+}
+
+.crate-remove-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 6;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(20, 12, 7, 0.88);
+  color: var(--cream);
+  border: 1px solid rgba(243, 233, 210, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.crate-remove-btn:hover {
+  background: var(--terracotta);
+  transform: scale(1.1);
+}
+
+.crate-bottle-name {
+  margin-top: 5px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: rgba(243, 233, 210, 0.88);
+  text-align: center;
+}
+
+.crate-empty-slot {
+  width: 100%;
+  height: 244px;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(243, 233, 210, 0.22);
+  background: rgba(20, 12, 7, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.empty-bottle-outline {
+  position: relative;
+  width: 40px;
+  height: 96px;
+  border: 2px solid rgba(243, 233, 210, 0.25);
+  border-radius: 8px 8px 10px 10px;
+  display: block;
+}
+
+.empty-bottle-outline i {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 16px;
+  height: 14px;
+  margin-left: -8px;
+  border: 2px solid rgba(243, 233, 210, 0.25);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+}
+
+.empty-slot-label {
+  font-size: 0.74rem;
+  color: rgba(243, 233, 210, 0.5);
+}
+
+.crate-front-plank {
+  position: relative;
+  z-index: 3;
+  margin: 16px -20px 0;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, #5e3c22 0%, #402815 100%);
+  border-top: 2px solid #7b5230;
+  text-align: center;
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.crate-brand-stamp {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  color: rgba(243, 233, 210, 0.62);
+}
+
+.crate-status-row {
+  margin: 18px 0 14px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: rgba(243, 233, 210, 0.75);
+}
+
+.status-complete {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber-light);
+  font-weight: 600;
+}
+
+.crate-checkout-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: saturate(0.45);
+  box-shadow: none;
+}
+
+.crate-under-links {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.crate-under-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: rgba(243, 233, 210, 0.68);
+}
+
+.crate-under-links a:hover {
+  color: var(--amber-light);
+  text-decoration: underline;
+}
+
+.crate-disclaimer {
+  margin: 14px auto 0;
+  max-width: 420px;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  color: rgba(243, 233, 210, 0.46);
+}
